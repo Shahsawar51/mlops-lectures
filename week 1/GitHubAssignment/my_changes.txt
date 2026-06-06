@@ -1,0 +1,3 @@
+today mark my first official day diving into MLOps after spending last two years building a strong foundation in python data science machine learing SQL statistics and aws no i have decided its time to take the next big step learning how to take ML models from notebooks to reliable scalable production systems . im super excited and a little nervous to start this journey with tools like git Docker Mlflow DVC fastapi and aws sagemaker my goal is clear in the coming months become a solid mlops engineer and land a good job where i can build real world ML pipelines Day 1 lets go.
+
+this changes is only for feature branch 
