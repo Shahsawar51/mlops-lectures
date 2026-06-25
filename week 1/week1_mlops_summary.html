@@ -1,0 +1,358 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .page { max-width: 680px; padding: 2rem 0; }
+  .hero { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 2rem; margin-bottom: 2rem; border-left: 4px solid #185FA5; }
+  .hero h1 { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.5rem; }
+  .hero p { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 99px; margin-bottom: 1rem; background: #E6F1FB; color: #0C447C; }
+  .section { margin-bottom: 2rem; }
+  .section-title { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; align-items: center; gap: 8px; }
+  .section-title i { font-size: 20px; color: #185FA5; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+  .card h3 { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px; }
+  .card h3 .step-num { background: #185FA5; color: white; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; flex-shrink: 0; }
+  .card p { font-size: 14px; color: var(--color-text-secondary); line-height: 1.65; margin-bottom: 0.5rem; }
+  .card p:last-child { margin-bottom: 0; }
+  .card ul { padding-left: 1.2rem; margin-top: 0.4rem; }
+  .card ul li { font-size: 14px; color: var(--color-text-secondary); line-height: 1.65; margin-bottom: 0.25rem; }
+  .highlight-box { background: #E6F1FB; border-radius: var(--border-radius-md); padding: 0.75rem 1rem; margin-top: 0.5rem; font-size: 13px; color: #0C447C; line-height: 1.6; }
+  .quote-box { background: var(--color-background-secondary); border-left: 3px solid #378ADD; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 0.75rem 1rem; margin: 0.5rem 0; font-size: 13px; font-style: italic; color: var(--color-text-secondary); }
+  .code-block { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 12px; color: var(--color-text-primary); margin-top: 0.5rem; overflow-x: auto; white-space: pre; line-height: 1.5; }
+  .metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 0.75rem; }
+  .metric { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 0.75rem; text-align: center; }
+  .metric .label { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .metric .value { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+  .note-box { background: #EAF3DE; border-radius: var(--border-radius-md); padding: 0.75rem 1rem; margin-top: 0.5rem; font-size: 13px; color: #3B6D11; line-height: 1.6; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; margin-right: 4px; margin-top: 4px; background: var(--color-background-secondary); color: var(--color-text-secondary); border: 0.5px solid var(--color-border-tertiary); }
+  .next-section { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1.25rem; }
+  .next-item { display: flex; gap: 10px; margin-bottom: 0.75rem; font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; }
+  .next-item:last-child { margin-bottom: 0; }
+  .next-num { background: #639922; color: white; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; margin-top: 2px; }
+  .divider { height: 0.5px; background: var(--color-border-tertiary); margin: 1.5rem 0; }
+  h2.sub { font-size: 14px; font-weight: 500; color: var(--color-text-secondary); margin: 0.75rem 0 0.4rem; }
+</style>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="badge">📘 MLOps Learning Journey — Week 1</div>
+    <h1>Machine Learning Lifecycle + Version Control with GitHub</h1>
+    <p>This week covered the full picture of how ML projects actually work — from defining the problem to deploying the model — plus how version control with Git and GitHub fits into a professional ML workflow.</p>
+  </div>
+
+  <!-- SECTION 0: Reality Check -->
+  <div class="section">
+    <div class="section-title"><i class="ti ti-alert-triangle" aria-hidden="true"></i> The Reality of AI/ML in the Market</div>
+    <div class="card">
+      <p>Everyone thinks AI/ML is easy — collect data, train a model, done. But in reality, the path to a <strong>working, valuable ML system</strong> has 5 critical stages:</p>
+      <ul>
+        <li>Data Engineering</li>
+        <li>Data Modeling</li>
+        <li>Experimentation</li>
+        <li>Deployment</li>
+        <li>Monitoring & Maintenance</li>
+      </ul>
+      <div class="highlight-box">
+        ⚠️ Companies often find talent for data engineering + modeling and think the system is done. That's a mistake. All 5 stages are critical for a real, production-grade ML system.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: What is MLOps -->
+  <div class="section">
+    <div class="section-title"><i class="ti ti-settings" aria-hidden="true"></i> What is MLOps?</div>
+    <div class="card">
+      <p>MLOps is a methodology that brings <strong>DevOps practices</strong> from software development into the <strong>Machine Learning lifecycle</strong>. The goal: take an experimental ML model and bring it into production — and keep it running efficiently.</p>
+      <h2 class="sub">5 Core Features of an MLOps Project:</h2>
+      <ul>
+        <li>Data and Model Versioning</li>
+        <li>Feature Management and Storing</li>
+        <li>Automation of Pipelines and Processes</li>
+        <li>CI/CD (Continuous Integration/Deployment) for ML</li>
+        <li>Continuous Monitoring of Models</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Who is an MLOps Engineer?</h3>
+      <p>An MLOps Engineer sits at the intersection of three domains:</p>
+      <div class="metric-row">
+        <div class="metric"><div class="label">Data Science</div><div class="value">ML Knowledge</div></div>
+        <div class="metric"><div class="label">DevOps</div><div class="value">Systems & Infra</div></div>
+        <div class="metric"><div class="label">Software Eng.</div><div class="value">Code Quality</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: ML Lifecycle -->
+  <div class="section">
+    <div class="section-title"><i class="ti ti-refresh" aria-hidden="true"></i> The Machine Learning Lifecycle</div>
+
+    <!-- 2.1 Problem Definition -->
+    <div class="card">
+      <h3><span class="step-num">1</span> Problem Definition</h3>
+      <div class="quote-box">"If you don't know where you're going, any road will take you there." — Cheshire Cat, Alice in Wonderland</div>
+      <p>Before touching data or code, define your problem clearly. This is like setting GPS coordinates before a road trip.</p>
+      <h2 class="sub">What to define:</h2>
+      <ul>
+        <li><strong>Domain understanding</strong> — healthcare, finance, e-commerce, etc.</li>
+        <li><strong>Target audience</strong> — who benefits from this model?</li>
+        <li><strong>SMART goals</strong> — Specific, Measurable, Achievable, Relevant, Time-bound</li>
+      </ul>
+      <div class="highlight-box">
+        <strong>Example:</strong> A telecom company wants to reduce customers leaving (churn). Goal: Build a model predicting churn with ≥80% accuracy within 3 months.
+      </div>
+    </div>
+
+    <!-- 2.2 Data Collection -->
+    <div class="card">
+      <h3><span class="step-num">2</span> Data Collection</h3>
+      <p>Data is the raw material of ML. Without data, there's nothing to train on. Data can come from databases, APIs, sensors, surveys, web scraping, etc.</p>
+      <h2 class="sub">Why it matters:</h2>
+      <ul>
+        <li>Quality inputs → quality outputs. Bad data = unreliable model.</li>
+        <li>Data should be <strong>diverse</strong> — covering many scenarios so the model generalizes well.</li>
+        <li>Adequate volume is essential for training and testing.</li>
+      </ul>
+      <div class="note-box">
+        📌 Pro tip from the notebook: Practice with <strong>Dask</strong> and <strong>Polars</strong> alongside Pandas. These libraries handle distributed/large-scale data with similar usability but much less memory usage.
+      </div>
+    </div>
+
+    <!-- 2.3 Data Preprocessing -->
+    <div class="card">
+      <h3><span class="step-num">3</span> Data Preprocessing</h3>
+      <p>Raw data is messy. Before training, you must clean and prepare it. This step directly impacts model quality.</p>
+      <h2 class="sub">Why it matters:</h2>
+      <ul>
+        <li>Ensures quality and reliability of model predictions</li>
+        <li>Makes data compatible with your chosen algorithm</li>
+        <li>Reduces training time and improves performance</li>
+      </ul>
+      <h2 class="sub">Key techniques:</h2>
+      <ul>
+        <li><strong>Handling missing values</strong> — fill with mean, median, or zero</li>
+        <li><strong>Feature scaling</strong> — normalization or standardization so features are on the same scale</li>
+        <li><strong>Encoding categorical variables</strong> — convert text categories (like "Red", "Green") to numbers via one-hot encoding or label encoding</li>
+      </ul>
+      <div class="code-block">import pandas as pd
+data = pd.read_csv('data.csv')
+data.fillna(data.mean(), inplace=True)</div>
+    </div>
+
+    <!-- 2.4 Model Building -->
+    <div class="card">
+      <h3><span class="step-num">4</span> Model Building</h3>
+      <p>Now you choose the right algorithm, define the model architecture, and configure hyperparameters.</p>
+      <h2 class="sub">Algorithm selection by problem type:</h2>
+      <ul>
+        <li><strong>Regression</strong> (predicting a number) → Linear Regression, Decision Trees, Random Forest</li>
+        <li><strong>Classification</strong> (assigning categories) → Logistic Regression, SVM, Neural Networks</li>
+        <li><strong>Clustering</strong> (unsupervised grouping) → K-Means, DBSCAN</li>
+      </ul>
+      <h2 class="sub">For neural networks, you also define:</h2>
+      <ul>
+        <li>Architecture — number of layers, neurons, activation functions</li>
+        <li>Hyperparameters — learning rate, batch size, regularization</li>
+      </ul>
+      <div class="code-block">from sklearn.ensemble import RandomForestClassifier
+model = RandomForestClassifier(n_estimators=100, max_depth=10, random_state=0)
+model.fit(X_train, y_train)</div>
+    </div>
+
+    <!-- 2.5 Model Training -->
+    <div class="card">
+      <h3><span class="step-num">5</span> Model Training</h3>
+      <p>This is where the model actually learns — by finding patterns in data and optimizing its internal parameters to minimize errors.</p>
+      <h2 class="sub">The training process:</h2>
+      <ul>
+        <li><strong>Data splitting</strong> — training set (to learn) vs. testing/validation set (to evaluate)</li>
+        <li><strong>Initialization</strong> — model parameters start at initial values</li>
+        <li><strong>Forward pass</strong> — model makes a prediction</li>
+        <li><strong>Backward pass</strong> — model adjusts parameters to reduce error</li>
+        <li><strong>Iteration</strong> — this repeats many times (epochs)</li>
+        <li><strong>Validation</strong> — checked on test set to avoid overfitting</li>
+      </ul>
+      <div class="code-block">model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+model.fit(X_train, y_train, epochs=10, batch_size=32, validation_data=(X_val, y_val))</div>
+    </div>
+
+    <!-- 2.6 Model Evaluation -->
+    <div class="card">
+      <h3><span class="step-num">6</span> Model Evaluation</h3>
+      <p>After training, you need to measure how well the model actually performs on unseen data. This is critical for deciding if it's ready for deployment.</p>
+      <h2 class="sub">Common evaluation metrics:</h2>
+      <ul>
+        <li><strong>Accuracy</strong> — overall % of correct predictions</li>
+        <li><strong>Precision</strong> — of all positive predictions, how many were actually correct?</li>
+        <li><strong>Recall (Sensitivity)</strong> — of all actual positives, how many did the model catch?</li>
+        <li><strong>F1-Score</strong> — harmonic mean of precision and recall; balances both</li>
+        <li><strong>Confusion Matrix</strong> — table showing true positives, true negatives, false positives, false negatives</li>
+      </ul>
+      <div class="code-block">from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+accuracy  = accuracy_score(y_test, y_pred)
+precision = precision_score(y_test, y_pred)
+recall    = recall_score(y_test, y_pred)
+f1        = f1_score(y_test, y_pred)</div>
+    </div>
+
+    <!-- 2.7 Model Deployment -->
+    <div class="card">
+      <h3><span class="step-num">7</span> Model Deployment</h3>
+      <p>The final phase — taking the trained model out of the lab and into the real world where it makes predictions on live data.</p>
+      <h2 class="sub">Why it matters:</h2>
+      <ul>
+        <li>This is where the model creates actual value — for doctors, banks, recommendation systems, etc.</li>
+        <li>Real-world impact: cost savings, revenue generation, process optimization</li>
+        <li>Models need ongoing monitoring — data drift and model drift can degrade performance over time</li>
+      </ul>
+      <h2 class="sub">Deployment process:</h2>
+      <ul>
+        <li><strong>Environment setup</strong> — servers, cloud (AWS, GCP), or edge devices</li>
+        <li><strong>Model packaging</strong> — save architecture, weights, preprocessing steps</li>
+        <li><strong>Scalability</strong> — handle varying load; load balancing</li>
+        <li><strong>Monitoring</strong> — track performance, detect drift</li>
+        <li><strong>Feedback loop</strong> — collect real outcomes to retrain and improve the model</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 3: Version Control -->
+  <div class="section">
+    <div class="section-title"><i class="ti ti-git-branch" aria-hidden="true"></i> Introduction to Version Control</div>
+    <div class="card">
+      <p>Version control is a system that tracks and manages every change made to your code over time. It's fundamental to professional software and ML development.</p>
+      <h2 class="sub">Key capabilities:</h2>
+      <ul>
+        <li><strong>Change tracking</strong> — every edit is documented with a timestamp and message</li>
+        <li><strong>Collaboration</strong> — multiple developers work on the same project simultaneously</li>
+        <li><strong>Reversion</strong> — go back to any previous state if something breaks</li>
+        <li><strong>Branching</strong> — work on new features independently without breaking the main project</li>
+        <li><strong>Documentation</strong> — commit messages explain what changed and why</li>
+      </ul>
+      <h2 class="sub">Two types of VCS:</h2>
+      <ul>
+        <li><strong>Centralized (CVCS)</strong> — single central repository; everyone checks out from it</li>
+        <li><strong>Distributed (DVCS)</strong> — every developer has a full copy of the entire history; Git is DVCS</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 4: GitHub -->
+  <div class="section">
+    <div class="section-title"><i class="ti ti-brand-github" aria-hidden="true"></i> Using GitHub for Version Control</div>
+
+    <div class="card">
+      <h3>What is GitHub?</h3>
+      <p>GitHub is a web-based platform for hosting Git repositories. It adds collaboration features — pull requests, issue tracking, team access — on top of Git.</p>
+      <div class="note-box">💡 Recommended editor: VS Code — fast, reliable, and extensible with great Git integration.</div>
+    </div>
+
+    <div class="card">
+      <h3>Core Git Workflow</h3>
+      <div class="code-block"># Initialize a new repo
+git init
+
+# Stage all changed files
+git add .
+
+# Save a snapshot with a message
+git commit -m "Your descriptive message here"
+
+# Send changes to GitHub
+git push origin main
+
+# Download a remote repo to your machine
+git clone <repository_URL></div>
+    </div>
+
+    <div class="card">
+      <h3>Branching</h3>
+      <p>Branches let you work on features or bug fixes without touching the main (stable) codebase.</p>
+      <div class="code-block"># Create a new branch
+git branch feature-branch
+
+# Switch to it
+git checkout feature-branch</div>
+    </div>
+
+    <div class="card">
+      <h3>Pull Requests (PRs)</h3>
+      <p>When your feature is ready, you create a Pull Request on GitHub to propose merging your branch into main. Team members can review, comment, and approve before the merge happens.</p>
+      <ul>
+        <li>Go to the repo on GitHub → Pull requests → New pull request</li>
+        <li>Select your branch, write a description, and submit</li>
+        <li>Others can review and merge</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Creating a Repository on GitHub</h3>
+      <ul>
+        <li>Log in → click <strong>+</strong> → New repository</li>
+        <li>Name it, choose public or private</li>
+        <li>Optionally initialize with a README</li>
+        <li>Click <strong>Create repository</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 5: Assignment -->
+  <div class="section">
+    <div class="section-title"><i class="ti ti-clipboard-check" aria-hidden="true"></i> Week 1 Assignment — GitHub Fundamentals</div>
+    <div class="card">
+      <p>The assignment tests practical understanding of Git and GitHub through hands-on tasks:</p>
+      <ul>
+        <li>Create a GitHub account (if you don't have one)</li>
+        <li>Create a public repo named <strong>GitHubAssignment</strong></li>
+        <li>Clone it to your local machine</li>
+        <li>Create a file <strong>my_changes.txt</strong>, add content, commit and push</li>
+        <li>Create a new branch called <strong>feature-branch</strong></li>
+        <li>On that branch, create <strong>new_feature.txt</strong>, commit and push</li>
+        <li>Open a Pull Request to merge feature-branch → main</li>
+        <li>(Optional) Invite a collaborator and practice teamwork</li>
+      </ul>
+      <div class="highlight-box">
+        Evaluation criteria: correct use of commands, clear commit messages, proper branching, proper PR creation, and good collaboration practices.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: Industry Tools -->
+  <div class="section">
+    <div class="section-title"><i class="ti ti-building-factory" aria-hidden="true"></i> Industry Trivia — MLOps Tools Ecosystem</div>
+    <div class="card">
+      <p>The notebook showed a landscape of 24+ real industry tools used in MLOps across different areas. Some key ones to know:</p>
+      <div style="margin-top: 0.5rem;">
+        <span class="tag">DVC</span>
+        <span class="tag">MLflow</span>
+        <span class="tag">ZenML</span>
+        <span class="tag">AWS SageMaker</span>
+        <span class="tag">Kubeflow</span>
+        <span class="tag">Weights & Biases</span>
+        <span class="tag">Airflow</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">Great Expectations</span>
+        <span class="tag">Feast</span>
+        <span class="tag">Seldon</span>
+      </div>
+      <p style="margin-top: 0.75rem;">These tools cover the full MLOps lifecycle — from data versioning and pipelines to experiment tracking, model serving, and monitoring.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 7: What's Next -->
+  <div class="section">
+    <div class="section-title"><i class="ti ti-calendar" aria-hidden="true"></i> What's Coming Next (Weeks 2–3)</div>
+    <div class="next-section">
+      <div class="next-item"><span class="next-num">1</span><div><strong>ML Pipeline Reproducibility, Versioning & Packaging</strong><br>CookieCutter project structure, DVC (Data Version Control), AWS SageMaker pipelines and high-level architecture for DS setup</div></div>
+      <div class="next-item"><span class="next-num">2</span><div><strong>End-to-End Lifecycle Management</strong><br>MLflow for Model Registry, experiment management and tracking, end-to-end workflow with AWS SageMaker</div></div>
+    </div>
+  </div>
+
+</div>
