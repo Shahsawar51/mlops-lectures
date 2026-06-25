@@ -1,0 +1,12 @@
+5. Session 4: Data Versioning Control
+a. Introduction
+b. Prerequisites
+c. Setup
+i.
+Step 1: Initialize a Git repository
+Step 2: Set up DVC in your project
+Step 3: Add a dataset to your project
+Step 4: Commit changes to Git
+Step 5: Create and version your machine learning pipeline
+Step 6: Track changes and reproduce experiments
+
