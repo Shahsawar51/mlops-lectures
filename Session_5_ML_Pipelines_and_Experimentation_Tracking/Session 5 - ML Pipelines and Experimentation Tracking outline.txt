@@ -1,0 +1,11 @@
+Week 3: End-to-end ML lifecycle management
+Setting up MLFlow: Understand MLFlow and its alternatives in depth.
+Life cycle components: Projects, model registry, performance tracking.
+Best Practices for ML Lifecycle
+7. Session 5 - ML Pipelines and Experimentation Tracking
+a. Doubts
+DVC Track by Add
+b. Recap
+Git clone with SSH vs HTTPS
+c. Pipelines + DVC + Experimentation Tracking
+d. MLFlow
