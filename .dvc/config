@@ -1,5 +1,5 @@
 [core]
-    autostage = true
-    remote = origin
-['remote "origin"']
-    url = https://dagshub.com/Shahsawar51/mlops-practice.dvc
+autostage = true
+remote = origin
+[remote "origin"]
+url = https://dagshub.com/Shahsawar51/mlops-practice
