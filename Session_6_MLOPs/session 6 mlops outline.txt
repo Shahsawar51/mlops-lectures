@@ -1,0 +1,8 @@
+8. Session 6 on MLOPs
+a. Recap of Pipelines - Credit Card Example
+b. Writing dvc.yaml File
+c. Reproducibility after Data Changes
+d. Reproducibility after Params Changes
+e. ML end-2-end Pipeline
+f.
+Tools for different Stages of Pipeline
